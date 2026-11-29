@@ -88,7 +88,7 @@ function transposeChords(value,steps){
 function renderStage(){
  let ids=activeSongIds();if(db.stageIndex>=ids.length)db.stageIndex=Math.max(0,ids.length-1);
  let song=currentSong();$('#stageCounter').textContent=ids.length?`${db.stageIndex+1} / ${ids.length}`:'0 / 0';
- if(!song){$('#stageContent').innerHTML='<div class="empty"><h2>No hay canciones todavía</h2><p>Agregá canciones desde el menú para comenzar.</p><button class="primary" onclick="go(\\'songs\\')">Agregar canciones</button></div>';return}
+ if(!song){$('#stageContent').innerHTML=`<div class="empty"><h2>No hay canciones todavía</h2><p>Agregá canciones desde el menú para comenzar.</p><button class="primary" onclick="go('songs')">Agregar canciones</button></div>`;return}
  const shift=(db.transpose||{})[song.id]||0;
  const keyDisplay=shift?transposeChords(song.key||'Sin definir',shift):(song.key||'Sin definir');
  $('#stageContent').innerHTML=`<div class="songtitle">${esc(song.title)}</div><div class="keyline">TONALIDAD: ${esc(keyDisplay)}${shift?` · ORIGINAL: ${esc(song.key||'')}`:''}</div><div class="row" style="margin-top:9px"><button class="ghost" onclick="changeTranspose(-1)">− Tono</button><span class="muted small">${shift===0?'Original':(shift>0?'+':'')+shift+' semitonos'}</span><button class="ghost" onclick="changeTranspose(1)">＋ Tono</button><button class="ghost" onclick="resetTranspose()">Original</button></div>${(song.blocks||[]).map(b=>`<div class="block"><div class="blockname">${esc(b.name)}</div><div class="chords" style="font-size:${db.fontSize||36}px">${esc(transposeChords(b.chords||'—',shift))}</div>${b.note?`<div class="note">${esc(b.note)}</div>`:''}</div>`).join('')}`;
