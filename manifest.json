@@ -1,0 +1,10 @@
+{
+  "name": "EMIR ZATI LIVE",
+  "short_name": "EZ LIVE",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101318",
+  "theme_color": "#101318",
+  "description": "Repertorio y modo escenario para Emir Zati",
+  "icons": []
+}

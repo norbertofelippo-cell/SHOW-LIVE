@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101318"><meta name="description" content="EMIR ZATI LIVE - Repertorio y escenario">
+<link rel="manifest" href="manifest.json">
+<title>EMIR ZATI LIVE</title>
+<style>
+:root{--bg:#101318;--panel:#191f27;--panel2:#222b35;--line:#34404d;--txt:#f5f7fa;--muted:#9eabb9;--accent:#c9a7ff;--gold:#f2c879;--danger:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{border:0;border-radius:12px;padding:12px 15px;background:var(--panel2);color:var(--txt);font-weight:650}button.primary{background:var(--accent);color:#17121f}button.ghost{background:transparent;border:1px solid var(--line)}button.danger{color:var(--danger)}button:disabled{opacity:.4}
+header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#101318ed;z-index:4}
+.brand{font-weight:850;letter-spacing:1.6px;font-size:15px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;font-weight:600}
+main{max-width:850px;margin:auto;padding:16px 14px 100px}.screen{display:none}.screen.active{display:block}
+h1{font-size:24px;margin:8px 0 4px}h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.row{display:flex;gap:8px;align-items:center}.between{justify-content:space-between}.wrap{flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}.stack{display:grid;gap:9px}
+input,textarea,select{width:100%;background:#0e1217;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}textarea{min-height:78px;resize:vertical}label{font-size:12px;color:var(--muted);display:block;margin:5px 0}
+.tabs{display:flex;gap:7px;overflow:auto;padding:8px 0}.tabs button{white-space:nowrap}.tabs button.active{background:var(--accent);color:#17121f}
+.songtitle{font-size:clamp(25px,7vw,42px);font-weight:850;line-height:1.08;margin:12px 0 4px}.keyline{color:var(--muted);font-size:12px;letter-spacing:1px}
+.block{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}.blockname{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:1.4px;margin-bottom:8px}.chords{font-size:clamp(25px,6.5vw,38px);font-weight:850;line-height:1.35;overflow-wrap:anywhere}.note{color:#f4d18d;font-weight:650;margin-top:8px;font-size:14px}
+.stagehint{text-align:center;color:var(--muted);font-size:11px;margin-top:15px}
+.item{display:flex;align-items:center;gap:10px;justify-content:space-between}.itemmain{min-width:0;flex:1}.itemmain strong{display:block;overflow-wrap:anywhere}.actions{display:flex;gap:5px;flex-wrap:wrap}.actions button{padding:9px 11px}
+.bottom{position:fixed;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#101318f2;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center;z-index:5}.bottom button{flex:1;max-width:220px}
+.modal{position:fixed;inset:0;background:#000a;z-index:10;display:none;align-items:flex-end;justify-content:center}.modal.open{display:flex}.sheet{background:var(--panel);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px;width:100%;max-width:850px;max-height:90vh;overflow:auto}.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.blockedit{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.blockedit .row>*{flex:1}
+.empty{text-align:center;padding:38px 15px;color:var(--muted)}.hidden{display:none!important}
+@media(min-width:650px){.bottom{position:static;border:0;background:none;padding:10px 0}.bottom button{max-width:none}}
+</style>
+</head>
+<body>
+<header><div class="brand">EMIR ZATI<small>LIVE</small></div><button class="ghost" id="menuBtn">☰ Menú</button></header>
+<main>
+<section id="stage" class="screen active">
+ <div class="row between"><span class="muted small" id="stageMode">MODO ESCENARIO</span><button class="ghost" id="stageExit">Salir del show</button></div>
+ <div id="stageContent"></div>
+ <div class="stagehint">DESLIZÁ HACIA ARRIBA: SIGUIENTE · HACIA ABAJO: ANTERIOR</div>
+ <div class="row between" style="margin-top:15px"><button id="prevSong">↑ Anterior</button><span id="stageCounter" class="muted small"></span><button id="nextSong">Siguiente ↓</button></div>
+</section>
+<section id="home" class="screen">
+ <h1>EMIR ZATI LIVE</h1><p class="muted">Repertorio y control de escenario.</p>
+ <div class="stack">
+  <button class="primary" data-go="stage">▶ Abrir modo escenario</button>
+  <button data-go="songs">♫ Todas las canciones</button>
+  <button data-go="shows">☷ Mis shows</button>
+ </div>
+ <div class="card"><strong>Tu repertorio, a tu manera.</strong><p class="muted small">Esta primera versión guarda los datos en este dispositivo. La sincronización entre integrantes se agregará en una etapa posterior.</p></div>
+</section>
+<section id="songs" class="screen">
+ <div class="row between"><div><h1>Todas las canciones</h1><div class="muted small" id="songCount"></div></div><button class="primary" id="addSong">＋ Agregar</button></div>
+ <input id="songSearch" placeholder="Buscar canción...">
+ <div id="songList"></div>
+</section>
+<section id="shows" class="screen">
+ <div class="row between"><div><h1>Mis shows</h1><div class="muted small">Armá el orden del repertorio</div></div><button class="primary" id="addShow">＋ Crear show</button></div>
+ <div id="showList"></div>
+</section>
+<section id="settings" class="screen">
+ <h1>Configuración</h1>
+ <div class="card"><label>Tamaño de acordes en escenario</label><input type="range" min="22" max="52" value="36" id="fontSize"><div class="muted small">Este ajuste se guarda en este teléfono.</div></div>
+ <div class="card"><strong>Cifrado musical</strong><p class="muted">La aplicación utiliza cifrado latino: Do, Re, Mi, Fa, Sol, La y Si. Los sostenidos y bemoles se muestran como Do#, Sib, etc.</p></div>
+ <div class="card"><strong>Datos de este dispositivo</strong><p class="muted small">Podés exportar una copia de seguridad o importar una copia anterior.</p><div class="row wrap"><button id="exportData">Exportar respaldo</button><button id="importBtn">Importar respaldo</button><input type="file" id="importFile" accept="application/json" class="hidden"></div></div>
+ <button class="danger ghost" id="clearData">Borrar todos los datos</button>
+</section>
+</main>
+<nav class="bottom" id="bottomNav"><button data-go="home">Inicio</button><button data-go="songs">Canciones</button><button data-go="shows">Shows</button><button data-go="settings">Ajustes</button></nav>
+<div class="modal" id="modal"><div class="sheet"><div class="sheethead"><h2 id="modalTitle">Editar</h2><button class="ghost" id="closeModal">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,10);
+const blank={songs:[],shows:[],activeShow:null,stageIndex:0,fontSize:36,transpose:{}};
+let db;try{db=JSON.parse(localStorage.getItem('ezlive_db'))||structuredClone(blank)}catch{db=structuredClone(blank)}
+function save(){localStorage.setItem('ezlive_db',JSON.stringify(db))}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$('#'+id).classList.add('active');$('#bottomNav').classList.toggle('hidden',id==='stage');if(id==='songs')renderSongs();if(id==='shows')renderShows();if(id==='stage')renderStage()}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('#menuBtn').onclick=()=>go('home');$('#stageExit').onclick=()=>{db.activeShow=null;save();go('home')};
+function activeSongIds(){let sh=db.shows.find(x=>x.id===db.activeShow);return sh?sh.songIds:db.songs.map(x=>x.id)}
+function currentSong(){let ids=activeSongIds();return db.songs.find(s=>s.id===ids[db.stageIndex])}
+const chromatic=['Do','Do#','Re','Mib','Mi','Fa','Fa#','Sol','Lab','La','Sib','Si'];
+const noteMap={'Do':0,'Do#':1,'Reb':1,'Re':2,'Re#':3,'Mib':3,'Mi':4,'Fab':4,'Mi#':5,'Fa':5,'Fa#':6,'Solb':6,'Sol':7,'Sol#':8,'Lab':8,'La':9,'La#':10,'Sib':10,'Si':11,'Dob':11};
+function transposeRoot(root,steps){let n=noteMap[root];if(n===undefined)return root;return chromatic[(n+steps+120)%12]}
+function transposeChords(value,steps){
+ if(!steps)return value;
+ const roots=Object.keys(noteMap).sort((a,b)=>b.length-a.length).join('|');
+ const re=new RegExp('(^|[\\s·,/|]+)('+roots+')(?=(?:m|maj|min|sus|dim|aug|add|[0-9]|$|[\\s·,/|]))','g');
+ return value.replace(re,(all,sep,root)=>sep+transposeRoot(root,steps));
+}
+function renderStage(){
+ let ids=activeSongIds();if(db.stageIndex>=ids.length)db.stageIndex=Math.max(0,ids.length-1);
+ let song=currentSong();$('#stageCounter').textContent=ids.length?`${db.stageIndex+1} / ${ids.length}`:'0 / 0';
+ if(!song){$('#stageContent').innerHTML='<div class="empty"><h2>No hay canciones todavía</h2><p>Agregá canciones desde el menú para comenzar.</p><button class="primary" onclick="go(\\'songs\\')">Agregar canciones</button></div>';return}
+ const shift=(db.transpose||{})[song.id]||0;
+ const keyDisplay=shift?transposeChords(song.key||'Sin definir',shift):(song.key||'Sin definir');
+ $('#stageContent').innerHTML=`<div class="songtitle">${esc(song.title)}</div><div class="keyline">TONALIDAD: ${esc(keyDisplay)}${shift?` · ORIGINAL: ${esc(song.key||'')}`:''}</div><div class="row" style="margin-top:9px"><button class="ghost" onclick="changeTranspose(-1)">− Tono</button><span class="muted small">${shift===0?'Original':(shift>0?'+':'')+shift+' semitonos'}</span><button class="ghost" onclick="changeTranspose(1)">＋ Tono</button><button class="ghost" onclick="resetTranspose()">Original</button></div>${(song.blocks||[]).map(b=>`<div class="block"><div class="blockname">${esc(b.name)}</div><div class="chords" style="font-size:${db.fontSize||36}px">${esc(transposeChords(b.chords||'—',shift))}</div>${b.note?`<div class="note">${esc(b.note)}</div>`:''}</div>`).join('')}`;
+}
+window.changeTranspose=n=>{let song=currentSong();if(!song)return;db.transpose=db.transpose||{};db.transpose[song.id]=Math.max(-11,Math.min(11,((db.transpose[song.id]||0)+n)));save();renderStage()};
+window.resetTranspose=()=>{let song=currentSong();if(!song)return;db.transpose=db.transpose||{};db.transpose[song.id]=0;save();renderStage()};
+function step(n){let ids=activeSongIds();if(!ids.length)return;db.stageIndex=Math.min(ids.length-1,Math.max(0,db.stageIndex+n));save();renderStage()}
+$('#nextSong').onclick=()=>step(1);$('#prevSong').onclick=()=>step(-1);
+let touchY=null;$('#stage').addEventListener('touchstart',e=>{touchY=e.changedTouches[0].screenY},{passive:true});$('#stage').addEventListener('touchend',e=>{if(touchY===null)return;let d=e.changedTouches[0].screenY-touchY;if(Math.abs(d)>65)step(d<0?1:-1);touchY=null},{passive:true});
+function openModal(title,html,after){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=html;$('#modal').classList.add('open');if(after)after()}
+function closeModal(){$('#modal').classList.remove('open')}$('#closeModal').onclick=closeModal;
+function renderSongs(){let q=$('#songSearch').value.toLowerCase();let arr=db.songs.filter(s=>s.title.toLowerCase().includes(q));$('#songCount').textContent=`${db.songs.length} canciones`;$('#songList').innerHTML=arr.length?arr.map(s=>`<div class="card item"><div class="itemmain"><strong>${esc(s.title)}</strong><span class="muted small">${esc(s.key||'Tonalidad sin definir')} · ${(s.blocks||[]).length} bloques</span></div><div class="actions"><button onclick="editSong('${s.id}')">Editar</button><button onclick="playSong('${s.id}')">▶</button><button class="danger" onclick="deleteSong('${s.id}')">✕</button></div></div>`).join(''):'<div class="empty">Todavía no hay canciones. Tocá “Agregar”.</div>'}
+$('#songSearch').oninput=renderSongs;
+function editSong(id){let s=db.songs.find(x=>x.id===id)||{id:uid(),title:'',key:'Do',blocks:[{name:'INTRO',chords:'',note:''}]};let isNew=!db.songs.some(x=>x.id===id);
+openModal(isNew?'Nueva canción':'Editar canción',`<div class="stack"><label>Nombre de la canción</label><input id="fTitle" value="${esc(s.title)}" placeholder="Nombre"><label>Tonalidad original</label><select id="fKey">${['Do','Do#','Reb','Re','Re#','Mib','Mi','Fa','Fa#','Solb','Sol','Sol#','Lab','La','La#','Sib','Si','Dom','Do#m','Rem','Re#m','Mim','Fam','Fa#m','Solm','Sol#m','Lam','Sibm','Sim'].map(k=>`<option ${s.key===k?'selected':''}>${k}</option>`).join('')}</select><div class="row between"><strong>Bloques de la canción</strong><button id="addBlock">＋ Bloque</button></div><div id="blocksEditor"></div><button class="primary" id="saveSong">Guardar canción</button></div>`,()=>{
+ let blocks=JSON.parse(JSON.stringify(s.blocks||[]));
+ function draw(){ $('#blocksEditor').innerHTML=blocks.map((b,i)=>`<div class="blockedit"><div class="row"><input data-i="${i}" data-f="name" value="${esc(b.name)}" placeholder="Nombre del bloque"><button class="danger" data-del="${i}">Eliminar</button></div><label>Acordes (ej.: Lam · Fa · Do · Sol)</label><textarea data-i="${i}" data-f="chords" placeholder="Escribí los acordes en cifrado latino">${esc(b.chords||'')}</textarea><label>Indicaciones musicales</label><textarea data-i="${i}" data-f="note" placeholder="Corte, entrada, solo, subida...">${esc(b.note||'')}</textarea></div>`).join('');$('#blocksEditor').querySelectorAll('[data-f]').forEach(el=>el.oninput=()=>blocks[+el.dataset.i][el.dataset.f]=el.value);$('#blocksEditor').querySelectorAll('[data-del]').forEach(el=>el.onclick=()=>{blocks.splice(+el.dataset.del,1);draw()})}
+ draw();$('#addBlock').onclick=()=>{blocks.push({name:'NUEVO BLOQUE',chords:'',note:''});draw()};
+ $('#saveSong').onclick=()=>{let title=$('#fTitle').value.trim();if(!title){alert('Escribí el nombre de la canción.');return}s.title=title;s.key=$('#fKey').value;s.blocks=blocks;if(isNew)db.songs.push(s);save();closeModal();renderSongs();renderStage()}
+ })}
+$('#addSong').onclick=()=>editSong();window.editSong=editSong;
+window.deleteSong=id=>{if(!confirm('¿Eliminar esta canción?'))return;db.songs=db.songs.filter(s=>s.id!==id);db.shows.forEach(sh=>sh.songIds=sh.songIds.filter(x=>x!==id));save();renderSongs()};
+window.playSong=id=>{let ids=activeSongIds();let i=ids.indexOf(id);if(i<0){db.activeShow=null;ids=activeSongIds();i=ids.indexOf(id)}db.stageIndex=Math.max(0,i);save();go('stage')};
+function renderShows(){$('#showList').innerHTML=db.shows.length?db.shows.map(sh=>`<div class="card"><div class="item"><div class="itemmain"><strong>${esc(sh.name)}</strong><span class="muted small">${sh.songIds.length} canciones</span></div><div class="actions"><button onclick="editShow('${sh.id}')">Editar</button><button class="primary" onclick="startShow('${sh.id}')">▶ Iniciar</button><button class="danger" onclick="deleteShow('${sh.id}')">✕</button></div></div></div>`).join(''):'<div class="empty">Todavía no creaste shows.</div>'}
+function editShow(id){let sh=db.shows.find(x=>x.id===id)||{id:uid(),name:'',songIds:[]};let isNew=!db.shows.some(x=>x.id===id);let ids=[...sh.songIds];
+openModal(isNew?'Crear show':'Editar show',`<div class="stack"><label>Nombre del show</label><input id="showName" value="${esc(sh.name)}" placeholder="Ej.: Show del sábado"><strong>Agregar canciones al repertorio del show</strong><div id="pickSongs"></div><strong>Orden del show</strong><div id="orderSongs"></div><button class="primary" id="saveShow">Guardar show</button></div>`,()=>{
+ function draw(){ $('#pickSongs').innerHTML=db.songs.length?db.songs.map(s=>`<label class="row"><input type="checkbox" data-pick="${s.id}" style="width:auto" ${ids.includes(s.id)?'checked':''}> ${esc(s.title)}</label>`).join(''):'<p class="muted small">Primero agregá canciones en Todas las canciones.</p>';
+ $('#pickSongs').querySelectorAll('[data-pick]').forEach(el=>el.onchange=()=>{let id=el.dataset.pick;if(el.checked&&!ids.includes(id))ids.push(id);if(!el.checked)ids=ids.filter(x=>x!==id);draw()});
+ $('#orderSongs').innerHTML=ids.length?ids.map((id,i)=>{let s=db.songs.find(x=>x.id===id);return `<div class="item card"><div class="itemmain"><strong>${i+1}. ${esc(s?.title||'Canción eliminada')}</strong></div><div class="actions"><button data-up="${i}" ${i===0?'disabled':''}>↑</button><button data-down="${i}" ${i===ids.length-1?'disabled':''}>↓</button></div></div>`}).join(''):'<p class="muted small">Elegí canciones arriba.</p>';
+ $('#orderSongs').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{let i=+b.dataset.up;[ids[i-1],ids[i]]=[ids[i],ids[i-1]];draw()});$('#orderSongs').querySelectorAll('[data-down]').forEach(b=>b.onclick=()=>{let i=+b.dataset.down;[ids[i+1],ids[i]]=[ids[i],ids[i+1]];draw()})}
+ draw();$('#saveShow').onclick=()=>{let name=$('#showName').value.trim();if(!name){alert('Poné un nombre al show.');return}sh.name=name;sh.songIds=ids;if(isNew)db.shows.push(sh);save();closeModal();renderShows()}
+ })}
+$('#addShow').onclick=()=>editShow();window.editShow=editShow;window.deleteShow=id=>{if(!confirm('¿Eliminar este show?'))return;db.shows=db.shows.filter(x=>x.id!==id);if(db.activeShow===id)db.activeShow=null;save();renderShows()};
+window.startShow=id=>{db.activeShow=id;db.stageIndex=0;save();go('stage')};
+$('#fontSize').value=db.fontSize||36;$('#fontSize').oninput=e=>{db.fontSize=+e.target.value;save();renderStage()};
+$('#exportData').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='emir-zati-live-respaldo.json';a.click();URL.revokeObjectURL(a.href)};
+$('#importBtn').onclick=()=>$('#importFile').click();$('#importFile').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.songs)||!Array.isArray(x.shows))throw 0;db={...blank,...x};save();alert('Respaldo importado.');go('home')}catch{alert('El archivo no es un respaldo válido.')}};
+$('#clearData').onclick=()=>{if(confirm('¿Seguro? Se borrarán canciones y shows de este dispositivo.')){db=structuredClone(blank);save();go('home')}};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+renderStage();
+</script>
+</body></html>

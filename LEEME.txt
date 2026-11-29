@@ -1,0 +1,20 @@
+# EMIR ZATI LIVE — primera versión
+
+PWA estática para repertorio y escenario.
+
+## Incluye
+- Modo escenario como pantalla inicial.
+- Biblioteca: agregar, editar, eliminar y buscar canciones.
+- Editor manual de bloques, acordes e indicaciones.
+- Cifrado latino (Do, Re, Mi, Fa, Sol, La, Si).
+- Transposición cromática de acordes y tonalidad mostrada, con retorno al tono original.
+- Shows con selección y orden de canciones.
+- Deslizamiento vertical para avanzar/retroceder entre canciones.
+- Ajuste local del tamaño de acordes.
+- Respaldo e importación JSON.
+- Caché básica para abrir la app sin conexión después de la primera carga.
+
+## Importante
+- Los datos se guardan en el navegador de este dispositivo. No se sincronizan con otros celulares todavía.
+- La transposición es una primera implementación y debe probarse con los acordes reales de la banda antes de un show.
+- Para instalarla como PWA, publicala en un alojamiento HTTPS y abrila con Chrome. Abrir el HTML como archivo local no habilita todas las funciones PWA.
